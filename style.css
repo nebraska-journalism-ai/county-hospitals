@@ -87,3 +87,6 @@ footer.site .name { color: var(--ink); font-weight: 600; }
 th details { font-weight: 400; margin-top: 4px; }
 th details summary { cursor: pointer; color: var(--muted); font-size: 13px; }
 th details ul { margin: 4px 0 0; padding-left: 18px; font-size: 13px; }
+
+.wordmark { display: inline-flex; align-items: center; gap: 10px; }
+.wordmark img { width: 28px; height: 28px; flex: none; }
