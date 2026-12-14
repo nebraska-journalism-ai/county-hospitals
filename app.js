@@ -40,12 +40,12 @@ function titleCase(s) {
     .replace(/\b(Llc|Lp|Llp|Ii|Iii)\b/g, (m) => m.toUpperCase());
 }
 
-// The roster's license types. "REH HOSP" covers two different things in the
-// parsed data: rehabilitation hospitals, and rural emergency hospitals (license
-// numbers starting REH), which the parser currently files under the same code
-// and leaves without a name or license number.
+// The roster's license types. HOSP-REH is a rural emergency hospital and REH
+// HOSP a rehabilitation hospital. Older snapshots filed both as REH HOSP, so a
+// REH license number or a blank name there still means rural emergency.
 function kind(r) {
   const t = r.facility_type.trim();
+  if (t === "HOSP-REH") return "Rural emergency hospital";
   if (t === "REH HOSP") {
     return r.license_no.startsWith("REH") || !r.facility_name.trim() ? "Rural emergency hospital" : "Rehabilitation hospital";
   }
@@ -78,6 +78,8 @@ function clean(rows) {
       beds: num(total),
       bedsMissing: total === "",
       swing: /SWING/i.test(r.services),
+      // Clinics, outpatient centers and other sites on the hospital's license.
+      locations: (r.branch_extension || "").split(" | ").map((x) => x.trim()).filter(Boolean),
       accreditation: r.accreditation.trim() || "",
       licensee: titleCase(r.licensee || ""),
       date: r.date_parsed,
@@ -180,6 +182,7 @@ function hospitalRows(rows) {
     hospital: r.name, city: r.city, county: r.county, type: r.type, beds: r.beds,
     swingBeds: r.swing ? "Yes" : "No", accreditation: r.accreditation, licensee: r.licensee,
     license: r.license, bedCountMissing: r.bedsMissing ? "Yes" : "No",
+    otherLocations: r.locations.length, otherLocationList: r.locations.join(" | "),
   }));
 }
 
@@ -225,7 +228,8 @@ function renderView() {
       if (q) hs = hs.filter((r) => (r.name + " " + r.city + " " + r.licensee).toLowerCase().includes(q));
       html += `<div class="table-wrap"><table><caption>Licensed hospitals in ${c} County, largest first.</caption>
         <thead><tr><th scope="col">Hospital</th><th scope="col">City</th><th scope="col">Type</th><th scope="col" class="n">Beds</th><th scope="col">Licensee</th></tr></thead><tbody>
-        ${hs.map((r) => `<tr><th scope="row">${r.named ? escapeHtml(r.name) : `<span class="muted">${escapeHtml(r.name)}</span>`}</th>
+        ${hs.map((r) => `<tr><th scope="row">${r.named ? escapeHtml(r.name) : `<span class="muted">${escapeHtml(r.name)}</span>`}${r.locations.length
+            ? `<details><summary>${fmt(r.locations.length)} other location${r.locations.length === 1 ? "" : "s"}</summary><ul>${r.locations.map((l) => `<li>${escapeHtml(titleCase(l))}</li>`).join("")}</ul></details>` : ""}</th>
           <td>${r.city}</td><td>${r.type}${r.swing ? ` <span class="tag">Swing beds</span>` : ""}</td>
           <td class="n">${r.bedsMissing ? `<span class="muted">Not listed*</span>` : fmt(r.beds)}</td><td>${r.licensee ? escapeHtml(r.licensee) : `<span class="muted">Not listed</span>`}</td></tr>`).join("")}
         </tbody></table></div>`;

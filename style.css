@@ -82,3 +82,8 @@ footer.site .name { color: var(--ink); font-weight: 600; }
 /* Assisted living additions */
 .tag { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 6px; border: 1px solid var(--rule); border-radius: 3px; margin: 0 4px 2px 0; white-space: nowrap; }
 .muted { color: var(--muted); }
+
+/* Other locations under a hospital */
+th details { font-weight: 400; margin-top: 4px; }
+th details summary { cursor: pointer; color: var(--muted); font-size: 13px; }
+th details ul { margin: 4px 0 0; padding-left: 18px; font-size: 13px; }
