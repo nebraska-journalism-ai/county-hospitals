@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>County hospitals in Nebraska | Nebraska Journalism AI Workshop</title>
+  <meta name="claude:search" content="A data app showing the licensed hospitals and hospital beds in each Nebraska county, from the state's monthly hospital roster. Readers pick or search a county to see its hospitals, their type (critical access, general acute, rural emergency and others), licensed beds, swing beds, and change since the last roster. Includes all 93 counties, so counties with none show as zero. Minimal black-and-white styling with sortable tables and CSV downloads.">
+  <meta name="description" content="The licensed hospitals and hospital beds in each Nebraska county, and how they change.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the data</a>
+  <header class="site">
+    <div class="wrap"><a class="wordmark" href="https://nebraska-journalism-ai.github.io/">Nebraska Journalism AI Workshop</a></div>
+  </header>
+
+  <main id="main" class="wrap">
+    <h1>What hospitals does your county have?</h1>
+    <p class="lede">Licensed hospitals and their beds, by county and city, from the state's monthly roster. Built for local newsrooms tracking access to hospital care where they cover.</p>
+
+    <section aria-labelledby="state-h" class="statewide">
+      <h2 id="state-h" class="visually-hidden">Statewide</h2>
+      <div class="stats" id="statewide"></div>
+    </section>
+
+    <section aria-labelledby="pick-h" class="controls">
+      <h2 id="pick-h">Pick a place</h2>
+      <div class="row">
+        <label for="search">Search counties and cities</label>
+        <input id="search" type="search" placeholder="Type a county or city, like Custer or Broken Bow" autocomplete="off">
+      </div>
+      <div class="row">
+        <label for="county">County</label>
+        <select id="county"><option value="">All counties</option></select>
+      </div>
+    </section>
+
+    <section aria-live="polite" id="view"></section>
+
+    <section class="downloads" aria-labelledby="dl-h">
+      <h2 id="dl-h">Download</h2>
+      <ul>
+        <li><button type="button" id="dl-view">What you're looking at (CSV)</button></li>
+        <li><a href="data/latest.csv" download>Every hospital in the newest roster (CSV)</a></li>
+      </ul>
+    </section>
+
+    <section class="about" aria-labelledby="about-h">
+      <h2 id="about-h">About the data</h2>
+      <p id="asof"></p>
+      <ul>
+        <li><strong>Licensed beds</strong> is the capacity on each hospital's state license. It is not how many beds are staffed or open. For five hospitals, including Bryan Medical Center in Lincoln, the total is blank in the parsed roster; they count as zero in the totals until that is fixed.</li>
+        <li><strong>Critical access hospitals</strong> are small rural hospitals, 25 beds or fewer, with a special Medicare designation. <strong>Swing beds</strong> can be used for either hospital care or skilled nursing care.</li>
+        <li><strong>Rural emergency hospitals</strong> are a newer federal designation for small hospitals that keep an emergency room but stop inpatient care. The parsed roster files the two in Nebraska under the rehabilitation code and loses their names; the app identifies them, but their names show as missing until the parser is fixed.</li>
+        <li><strong>Opened and closed</strong> compare license numbers between the two newest rosters.</li>
+        <li>Clinics, outpatient centers and other branch locations of a hospital are not counted separately.</li>
+        <li>The roster is a PDF that the Workshop parses each month; parsing errors are possible. Check a surprising number against the <a href="https://dhhs.ne.gov/licensure/Documents/Hospital%20Roster.pdf">state's roster</a> before you publish it.</li>
+      </ul>
+      <p>Source: Nebraska Department of Health and Human Services, Hospital Roster. Data and code: <a href="https://github.com/nebraska-journalism-ai/dhhs-hospitals">dhhs-hospitals</a>.</p>
+    </section>
+  </main>
+
+  <footer class="site">
+    <div class="wrap">
+      <p class="name">Nebraska Journalism AI Workshop</p>
+      <p>Open data and tools for Nebraska newsrooms.</p>
+      <p>In partnership with the College of Journalism and Mass Communications, University of Nebraska&ndash;Lincoln.</p>
+    </div>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>
